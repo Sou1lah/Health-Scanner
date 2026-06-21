@@ -448,3 +448,163 @@ gantt
 - [ ] CheXNet weights (DenseNet-121)
 - [ ] Sample PDFs (for testing)
 - [ ] Sample DICOM X-rays (for testing)
+
+---
+
+## 🔍 DECONSTRUCTING "X-RAY AI ANALYZER"
+
+### What They Got Right (Copy This)
+
+| Page | What They Have | Why It Works |
+|------|----------------|--------------|
+| **Homepage** | Hero section with tagline: "AI Radiology Reports in 60 Seconds" | Clear value proposition |
+| **Upload Page** | Drag-and-drop + Human/Pet toggle | Simple, intuitive |
+| **Results Page** | Simplified explanation + "Unlock full report" | Freemium model (clever) |
+| **Pricing Page** | Clear tiers | Monetization ready |
+| **Blog** | Content marketing | Builds trust |
+| **About/Contact** | Company info | Credibility |
+| **NPS Survey** | "How likely to recommend?" | Collects feedback |
+
+### What They're Missing (Your Opportunity)
+
+| Gap | Your Solution |
+|-----|---------------|
+| **Only X-rays** | Add **PDF document analysis** |
+| **No clinical history input** | Extract **diagnoses, medications, allergies from PDF** |
+| **No correlation** | **Cross-reference** PDF history with X-ray findings |
+| **No action items** | Generate **specific clinical actions** |
+| **No "what to ignore"** | Filter out **noise/normal findings** |
+| **Single output** | Give **comprehensive clinical summary** |
+
+---
+
+## 📋 PAGE STRUCTURE (Design Specs)
+
+### Page 1: Landing Page (Home)
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  [Logo]  How It Works  Pricing  Blog  Analyze Scan  Log In  Sign Up    │
+├─────────────────────────────────────────────────────────────────────────┤
+│              # AI Health Scanner                                       │
+│    "Upload Medical Documents + X-rays → Get Clinical Report in 60s"   │
+│    ⚡ Powered by GPT-4 + CheXNet + BioBERT                             │
+│    🔬 HIPAA-compliant · FDA-cleared algorithms                        │
+│                                                                         │
+│              [📤 Start Free Scan]  [📊 See Demo Report]                │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Page 2: Analyze Scan (Upload Page)
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │  Upload Documents (PDF)                                         │   │
+│  │  ┌────────────────────────────────────────────────────────────┐ │   │
+│  │  │  📄 Drag and drop PDF reports here                         │ │   │
+│  │  └────────────────────────────────────────────────────────────┘ │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │  Upload X-ray (DICOM/Images)                                    │   │
+│  │  ┌────────────────────────────────────────────────────────────┐ │   │
+│  │  │  🩻 Drag and drop X-ray images here                        │ │   │
+│  │  └────────────────────────────────────────────────────────────┘ │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                    [🔬 Analyze Scan]                                    │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Page 3: Results (Report View)
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ──── SIMPLIFIED EXPLANATION ────                                       │
+│  ✅ Lungs: Normal, no pneumonia detected                               │
+│  ⚠️ Heart: Enlarged (Cardiomegaly) - Confidence: 94%                  │
+│  📄 Diabetes: Confirmed from PDF                                      │
+│                                                                         │
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │  📋  [View Full Clinical Report]  📥  [Download PDF]           │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│  [🔓 Unlock Full Report - Free]  [Sign Up]  [Log In]                  │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Page 4: Full Report (Detailed - Behind Login)
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │  🧠 CLINICAL CORRELATION (PDF + X-ray)                         │   │
+│  │  ✅ MATCHES: Hypertension (PDF) + Cardiomegaly (X-ray)          │   │
+│  │  ❌ DISCREPANCIES: PDF says "No Heart Failure" but X-ray suggests│   │
+│  │                   congestion -> FLAG!                           │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────────────────┐   │
+│  │  ⚕️ RECOMMENDED ACTIONS                                         │   │
+│  │  1. Order echocardiogram (possible heart failure)               │   │
+│  │  2. Adjust insulin/diabetes medication (glucose 210)            │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+*(Includes additional pages: How It Works, Pricing, Blog, About/Contact)*
+
+---
+
+## 📚 COMPLETE LIBRARY & TECHNOLOGY REFERENCE
+
+### 1️⃣ Backend Frameworks (API Layer)
+| Library | Description | Why Use It | Link |
+|---------|-------------|------------|------|
+| **FastAPI** | Modern Python API framework | Async, auto-docs, validation | [FastAPI](https://fastapi.tiangolo.com) |
+
+### 2️⃣ PDF Processing
+| Library | Description | Best For | Link |
+|---------|-------------|----------|------|
+| **PyPDF2** | Basic PDF text extraction | Simple PDFs, text-only | [PyPDF2](https://pypi.org/project/PyPDF2/) |
+| **pdfplumber** | Advanced PDF parsing with tables | Lab reports, tables | [pdfplumber](https://github.com/jsvine/pdfplumber) |
+| **WeasyPrint** | HTML to PDF | Report generation | [WeasyPrint](https://weasyprint.org) |
+
+### 3️⃣ OCR & Medical NLP
+| Library | Description | Link |
+|---------|-------------|------|
+| **PaddleOCR** | Deep learning OCR, handles handwriting well | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) |
+| **BioBERT** | Pre-trained Medical BERT | [BioBERT v1.1](https://huggingface.co/dmis-lab/biobert-v1.1) |
+| **scispaCy** | spaCy for scientific texts | [scispaCy](https://github.com/allenai/scispacy) |
+| **UMLS / RxNorm**| Medical Terminology Mapping | [UMLS](https://www.nlm.nih.gov/research/umls/index.html) |
+
+### 4️⃣ Medical Vision & Frameworks
+| Library | Description | Link |
+|---------|-------------|------|
+| **CheXNet** | DenseNet-121 for 14 conditions (0.845 AUC) | [CheXNet](https://github.com/arnoweng/CheXNet) |
+| **MONAI** | PyTorch framework for medical imaging | [MONAI](https://github.com/Project-MONAI/MONAI) |
+| **pydicom** | DICOM file parser (Python) | [pydicom](https://github.com/pydicom/pydicom) |
+| **Grad-CAM** | PyTorch XAI Heatmaps | [pytorch-grad-cam](https://github.com/jacobgil/pytorch-grad-cam) |
+
+### 5️⃣ Frontend Stack
+| Library | Description | Link |
+|---------|-------------|------|
+| **React + Vite** | Fast modern UI | [Vite](https://vitejs.dev) |
+| **shadcn/ui + Tailwind** | Clean medical-grade UI | [shadcn/ui](https://ui.shadcn.com) |
+| **React Dropzone** | Drag and drop files | [Dropzone](https://react-dropzone.js.org) |
+| **Cornerstone.js** | Medical image viewer in browser | [Cornerstone](https://github.com/cornerstonejs/cornerstone) |
+| **Zustand** | Minimal state management | [Zustand](https://zustand-demo.pmnd.rs) |
+
+### 6️⃣ Database, Storage & Queues
+| System | Description |
+|--------|-------------|
+| **PostgreSQL + pgvector**| Relational database + Embeddings |
+| **MinIO** | S3-compatible medical file storage |
+| **Celery + Redis** | Background tasks for processing heavy ML |
+
+### 7️⃣ Installation Commands (Quickstart)
+
+**Backend (Python):**
+```bash
+pip install fastapi uvicorn[standard] pydantic python-dotenv PyPDF2 pdfplumber camelot-py[cv] tabula-py PyMuPDF pytesseract paddlepaddle paddleocr opencv-python spacy nltk transformers torch torchvision monai pydicom SimpleITK shap lime captum psycopg2-binary sqlalchemy boto3 minio celery redis pyjwt passlib[bcrypt] python-jose numpy pandas scikit-learn matplotlib seaborn xgboost httpx aiofiles python-multipart pytest pytest-cov loguru
+```
+
+**Frontend (React/Node):**
+```bash
+npm create vite@latest ai-health-scanner -- --template react
+npm install
+npm install axios react-router-dom tailwindcss @tailwindcss/vite @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-tabs lucide-react react-dropzone @cornerstonejs/core @cornerstonejs/tools recharts
+```
